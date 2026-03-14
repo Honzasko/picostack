@@ -17,6 +17,8 @@ Wrappers for Pico SDK and common hardware. Documentation is available in documen
 
 ## Wrappers for SDK functions
 - GPIO
+- ADC
+- PWM
 
 <a name="setup"/>
 

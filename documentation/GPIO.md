@@ -11,7 +11,7 @@ GPIO(std::uint8_t _pin,std::uint8_t _mode)
  ```
  - arguments:
     - _pin  - number of gpio pin
-    - _mode - define mode usage, use ``GPIO_OUT`` for output anf ``GPIO_IN`` for input
+    - _mode - define mode usage, use ``GPIO_OUT`` for output and ``GPIO_IN`` for input
 
 ### low
 - Set gpio output to 0

@@ -10,6 +10,7 @@ class GPIO {
     private:
         std::uint8_t pin;
         std::uint8_t mode;
+        bool init;
     
     public:
         GPIO(std::uint8_t _pin,std::uint8_t _mode);

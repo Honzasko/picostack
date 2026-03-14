@@ -7,18 +7,14 @@
 #include "../../include/servo/SG90.hpp"
 #include "pico/stdlib.h"
 
+
 SG90::SG90(std::uint8_t pwm){
     currentPos = 90;
-    pin = pwm;
+    pin = new PWM(pwm,125.0f);
     signal = false;
-    gpio_set_function(pin, GPIO_FUNC_PWM);
-    uint slice = pwm_gpio_to_slice_num(pin);
-
-    pwm_config config =  pwm_get_default_config();
-    pwm_config_set_clkdiv(&config,125.0f);
-    pwm_config_set_wrap(&config, 20000);
-    pwm_init(slice, &config, true);
-
+    pin->setFrequency(50);
+    pin->start();
+    
 }
 
 bool SG90::isMoving(){
@@ -37,8 +33,8 @@ void SG90::setPos(std::uint8_t pos){
         }
         else currentPos--;
         uint time  = 1000 + (currentPos * 1000 / 180);
-        pwm_set_gpio_level(pin, time);
-        sleep_ms(10);
+        pin->pulse(time);
+        sleep_ms(20);
 
     }
     signal = false;
